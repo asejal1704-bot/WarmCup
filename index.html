@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WarmCup | Cafe Menu Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="coffee-pattern"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">☕</div>
+      <div>
+        <h1>WarmCup</h1>
+        <p>CAFE MENU STUDIO</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="themeBtn" class="theme-btn" type="button">☀ Light Mode</button>
+      <button id="printBtn" class="print-btn" type="button">↓ Download Menu</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-heading">WORKSPACE</div>
+
+      <button class="nav-btn active" data-section="menu" type="button">
+        <span>▤</span> Menu Preview
+      </button>
+
+      <button class="nav-btn" data-section="items" type="button">
+        <span>＋</span> Manage Items
+      </button>
+
+      <button class="nav-btn" data-section="categories" type="button">
+        <span>▦</span> Categories
+      </button>
+
+      <button class="nav-btn" data-section="settings" type="button">
+        <span>⚙</span> Settings
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="save-indicator">
+          <span class="save-dot"></span>
+          <span id="saveStatus">All changes saved</span>
+        </div>
+        <p>Made with ♥ for coffee lovers</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- MENU PREVIEW SECTION -->
+      <section id="section-menu" class="app-section active">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR CREATIVE SPACE</p>
+            <h2>Menu Preview</h2>
+            <p>See how your cafe menu looks in real time.</p>
+          </div>
+        </div>
+
+        <div class="preview-container">
+          <div id="printArea" class="menu-board">
+
+            <div class="menu-header">
+              <p class="menu-overline">WELCOME TO</p>
+              <h1 id="previewCafeName">WarmCup Cafe</h1>
+              <p id="previewTagline">A little warmth in every cup.</p>
+              <div class="decorative-line">✦ ✦ ✦</div>
+            </div>
+
+            <div class="menu-tabs-wrapper">
+              <div id="categoryTabs" class="category-tabs">
+                <button class="category-tab active" data-category="Coffee" type="button">Coffee</button>
+                <button class="category-tab" data-category="Pour-Overs" type="button">Pour-Overs</button>
+                <button class="category-tab" data-category="Tea & More" type="button">Tea & More</button>
+                <button class="category-tab" data-category="Food" type="button">Food</button>
+                <button class="category-tab" data-category="Pastries" type="button">Pastries</button>
+                <button class="category-tab" data-category="All" type="button">All</button>
+              </div>
+            </div>
+
+            <div class="menu-content">
+              <div class="menu-main">
+                <div class="section-title-row">
+                  <h2 id="currentCategory">Coffee</h2>
+                  <span class="title-decoration">✧</span>
+                </div>
+
+                <div id="menuList" class="menu-list"></div>
+              </div>
+
+              <aside class="menu-side">
+                <div class="special-card">
+                  <p class="special-label">✦ TODAY'S SPECIAL ✦</p>
+                  <h3 id="previewSpecial">Choose your special</h3>
+                  <p>A little something special, made with love.</p>
+                </div>
+
+                <div class="menu-note">
+                  <span>☕</span>
+                  <h3>Made Fresh</h3>
+                  <p>Every cup is prepared fresh, just for you.</p>
+                </div>
+
+                <div class="menu-note">
+                  <span>♡</span>
+                  <h3>Made With Love</h3>
+                  <p>Good food, great coffee and warm moments.</p>
+                </div>
+              </aside>
+            </div>
+
+            <div class="menu-footer">
+              <div class="footer-line"></div>
+              <p>GOOD COFFEE. GOOD MOOD. GOOD MOMENTS.</p>
+              <span>Thank you for visiting!</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- MANAGE ITEMS SECTION -->
+      <section id="section-items" class="app-section">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">BUILD YOUR MENU</p>
+            <h2>Manage Menu Items</h2>
+            <p>Add, edit and organize your cafe offerings.</p>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Add a New Item</h3>
+          <p class="card-description">Enter the details of your new menu item below.</p>
+
+          <form id="itemForm">
+            <div class="form-group">
+              <label for="itemName">Item Name</label>
+              <input id="itemName" type="text" placeholder="e.g. Classic Cappuccino" required>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="Coffee">Coffee</option>
+                <option value="Pour-Overs">Pour-Overs</option>
+                <option value="Tea & More">Tea & More</option>
+                <option value="Food">Food</option>
+                <option value="Pastries">Pastries</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="price">Price (₹)</label>
+              <input id="price" type="number" min="0" placeholder="e.g. 150" required>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea id="description" placeholder="Describe your item..." rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">＋ Add Menu Item</button>
+          </form>
+        </div>
+
+        <div class="editor-card item-list-card">
+          <h3>Your Menu Items</h3>
+          <p class="card-description">Manage the items currently in your menu.</p>
+          <div id="manageItemsList"></div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES SECTION -->
+      <section id="section-categories" class="app-section">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ORGANIZE YOUR MENU</p>
+            <h2>Categories</h2>
+            <p>Explore the different sections of your cafe menu.</p>
+          </div>
+        </div>
+
+        <div id="categoryManager" class="category-manager">
+          <button class="category-manager-card" data-category="Coffee" type="button">
+            <span>☕</span>
+            <h3>Coffee</h3>
+            <p>Classic coffee favourites</p>
+          </button>
+
+          <button class="category-manager-card" data-category="Pour-Overs" type="button">
+            <span>♨</span>
+            <h3>Pour-Overs</h3>
+            <p>Slow brewed coffee</p>
+          </button>
+
+          <button class="category-manager-card" data-category="Tea & More" type="button">
+            <span>🍵</span>
+            <h3>Tea & More</h3>
+            <p>Tea and refreshing drinks</p>
+          </button>
+
+          <button class="category-manager-card" data-category="Food" type="button">
+            <span>🥪</span>
+            <h3>Food</h3>
+            <p>Freshly prepared bites</p>
+          </button>
+
+          <button class="category-manager-card" data-category="Pastries" type="button">
+            <span>🥐</span>
+            <h3>Pastries</h3>
+            <p>Sweet bakery favourites</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- SETTINGS SECTION -->
+      <section id="section-settings" class="app-section">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h2>Cafe Settings</h2>
+            <p>Customize your cafe identity and appearance.</p>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Cafe Information</h3>
+          <p class="card-description">These details appear on your menu preview and downloaded menu.</p>
+
+          <div class="form-group">
+            <label for="cafeName">Cafe Name</label>
+            <input id="cafeName" type="text" value="WarmCup Cafe" placeholder="Enter cafe name">
+          </div>
+
+          <div class="form-group">
+            <label for="tagline">Cafe Tagline</label>
+            <input id="tagline" type="text" value="A little warmth in every cup." placeholder="Enter your tagline">
+          </div>
+
+          <div class="form-group">
+            <label for="specialItem">Today's Special</label>
+            <select id="specialItem">
+              <option value="">Choose a menu item</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <h3>Appearance</h3>
+          <p class="card-description">Switch between dark and light themes.</p>
+          <button id="settingsThemeBtn" class="secondary-btn" type="button">Switch Theme</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ALL-CATEGORY PRINT DOCUMENT: generated by JavaScript -->
+  <div id="printDocument"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
